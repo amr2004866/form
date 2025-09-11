@@ -10,18 +10,7 @@ constructor(questionid,questiontitle,answer1,answer2,answer3,correct){
 }
 
 }
-var time = 300;
-var timer = setInterval(function() {
-    time--;
-    var min = Math.floor(time / 60);
-    var sec = time % 60;
-    document.getElementById("timer").innerHTML = min + ":" + (sec < 10 ? "0" + sec : sec);
-    
-    if (time <= 0) {
-        clearInterval(timer);
-        document.forms["form1"].submit();
-    }
-}, 1000);
+
 
 
 
@@ -58,25 +47,42 @@ for(i of stored){
 
 document.getElementById("questions").innerHTML = output;
 
-for (j of stored) {
- document.forms["form1"].addEventListener("submit", function(e) {
-            e.preventDefault();
-            var score = 0;
-            for (var j of stored) {
-                var useranswer = document.querySelector(`input[name="${j.id}"]:checked`);
-                if (useranswer && useranswer.value == j.correct) {
-                    score++;
-                }
-            }
 
-document.body.removeChild(document.forms["form1"]);
-document.body.removeChild(document.getElementById("timer"));
-var result= document.getElementById("result");
-  result.innerHTML = "score is: "+score;
-  result.classList.add("result");
 
-  });
+function showResult() {
+    var score = 0;
+    for (var j of stored) {
+        var useranswer = document.querySelector(`input[name="${j.id}"]:checked`);
+        if (useranswer && useranswer.value == j.correct) {
+            score++;
+        }
+    }
+   
+    if (document.forms["form1"]) document.body.removeChild(document.forms["form1"]);
+    if (document.getElementById("timer")) document.body.removeChild(document.getElementById("timer"));
+    var result = document.getElementById("result");
+    result.innerHTML = "Score is: " + score;
+    result.classList.add("result");
 }
+
+var time = 300;
+var timer = setInterval(function () {
+    time--;
+    var min = Math.floor(time / 60);
+    var sec = time % 60;
+    document.getElementById("timer").innerHTML = min + ":" + (sec < 10 ? "0" + sec : sec);
+
+    if (time <= 0) {
+        clearInterval(timer);
+        showResult(); 
+    }
+}, 1000);
+
+document.forms["form1"].addEventListener("submit", function (e) {
+    e.preventDefault();
+    clearInterval(timer); 
+    showResult();
+});
 
 
 
